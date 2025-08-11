@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/stylesheets/shared/style.css">
+  <title>Social Media</title>
+</head>
+<body>
+  <div class="heading">
+    <h1>Edit Post</h1>
+    <a href="/logout">
+      <button class="logout-button">Logout</button>
+    </a>
+  </div>
+  <div class="posting">
+    <div class="form">
+      <form action="/update/<%= post._id %>" method="post">
+        <textarea class="content-box" name="newContent"><%= post.content %></textarea>
+        <input class="button edit-button" type="submit" value="Edit">
+      </form>
+    </div>
+  </div>
+  </div>
+</body>
+</html>

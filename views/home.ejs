@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/stylesheets/shared/style.css">
+  <title>Social Media</title>
+</head>
+<body>
+  <div class="heading">
+    <div class="left-navbar">
+      <h1>
+        Home Page
+      </h1>
+    </div>
+    <div class="right-navbar">
+      <a href="/profile">
+        <button class="nav-button profile-button">Profile</button>
+      </a>
+      <a href="/logout">
+        <button class="nav-button logout-button">Logout</button>
+      </a>
+    </div>
+  </div>
+  <div class="posting">
+    <div class="form">
+      <form action="home/post" method="post">
+        <textarea class="content-box" name="content"></textarea>
+        <input class="button post-button" type="submit" value="Post">
+      </form>
+    </div>
+  </div>
+  <div class="posts">
+    <h2>All Posts</h2>
+    <% posts.reverse().forEach((post) => { %>
+    <div class="post">
+      <h4>@<%= post.user.username %></h4>
+      <p><%= post.content %></p>
+      <div class="options">
+        <% if (post.likes.indexOf(userid) === -1) { %>
+          <div class="like-div">
+            <%= post.likes.length > 0 ? post.likes.length : "" %>
+          <a class="like-link" href="/home/like/<%= post._id %>">Like</a>
+          </div>
+        <% } else { %>
+          <a class="like-link" href="/home/like/<%= post._id %>">
+            <%= post.likes.length > 0 ? post.likes.length : "" %> Unlike
+          </a>
+        <% } %>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</body>
+</html>

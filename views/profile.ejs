@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/stylesheets/shared/style.css">
+  <title>Social Media</title>
+</head>
+<body>
+  <div class="heading">
+    <div class="left-navbar">
+      <a href="/profile/upload">
+        <div class="profile-pic">
+          <img class="image-settings" src="/images/uploads/<%= user.profile_pic %>" alt="Issue">
+        </div>
+      </a>
+      <h1>
+      Hello, 
+      <span><%= user.name %></span>
+      👋
+    </h1>
+    </div>
+    <div class="right-navbar">
+      <a href="/home">
+        <button class="nav-button home-button">Home</button>
+      </a>
+      <a href="/logout">
+        <button class="nav-button logout-button">Logout</button>
+      </a>
+    </div>
+  </div>
+  <div class="posting">
+    <div class="form">
+      <form action="/profile/post" method="post">
+        <textarea class="content-box" name="content"></textarea>
+        <input class="button post-button" type="submit" value="Post">
+      </form>
+    </div>
+  </div>
+  <div class="posts">
+    <h2>Your Posts</h2>
+    <% user.posts.reverse().forEach((post) => { %>
+    <div class="post">
+      <h4>@<%= user.username %></h4>
+      <p><%= post.content %></p>
+      <div class="options">
+        <% if(post.likes.indexOf(post.user._id) === -1) { %>
+          <div class="like-div">
+            <%= post.likes.length > 0 ? post.likes.length : "" %>
+            <a class="like-link" href="/profile/like/<%= post._id %>">Like</a>
+          </div>
+        <% } else { %>
+          <a class="like-link" href="/profile/like/<%= post._id %>"><%= post.likes.length > 0 ? post.likes.length : "" %> Unlike</a>
+        
+        <% } %>
+        <a class="edit-link" href="/edit/<%= post._id %>">
+          Edit
+        </a>
+        <a class="delete-link" href="/delete/<%= post._id %>">
+          Delete
+        </a>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</body>
+</html>
